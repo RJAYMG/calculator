@@ -30,7 +30,7 @@ body {
     margin: 0.3em;
 }
 
-.operation, .number {
+.operator, .number {
     background-color: white;
 }
 
