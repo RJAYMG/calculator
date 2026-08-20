@@ -30,7 +30,7 @@ body {
     margin: 0.3em;
 }
 
-.operator, .number {
+.operator, .number, .clear {
     background-color: white;
 }
 
@@ -49,24 +49,26 @@ body {
     align-items: center;
     width: 5em;
     height: 4em;
-    font-size: 1.7em;
-    padding: 0.2em;
+    font-size: 1.5rem;
+    padding: 0.5rem;
     font-weight: 900;
 }
 
-.button:hover {
-    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.50);
-    transform: translateY(-2px);
+.button:active {
+    box-shadow: inset 0 8px 5px rgba(0, 0, 0, 0.4);
+    transform: translateY(0);
 }
 
 .display-row {
-    width: 100%;
+    padding: 0 2rem 0 2rem;
 }
 
 #display {
-    width: 100%;
-    height: 8em;
+    height: 6rem;
     border: none;
     border-radius: 0.4em;
     margin-bottom: 0.4em;
+    padding: 1rem;
+    font-size: 2.5em;
+    text-align: right;
 }

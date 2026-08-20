@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
     <title>Calculator</title>
 </head>
 <body>
@@ -12,58 +13,58 @@
             <input type="text" id="display" readonly>
         </div>
         <div class="row">
-            <div class="number round-border button">
-                <p>1</p>
+            <div class="number round-border button" id="num-1">
+                <p class="int">1</p>
             </div>
-            <div class="number round-border button">
-                <p>2</p>
+            <div class="number round-border button" id="num-2">
+                <p class="int">2</p>
             </div>
-            <div class="number round-border button">
-                <p>3</p>
+            <div class="number round-border button" id="num-3">
+                <p class="int">3</p>
             </div>
-             <div class="operator round-border button">
+             <div class="operator round-border button" id="sum">
                 <p>+</p>
             </div>
         </div>
         <div class="row">
-            <div class="number round-border button">
-                <p>4</p>
+            <div class="number round-border button" id="num-4">
+                <p class="int">4</p>
             </div>
-            <div class="number round-border button">
-                <p>5</p>
+            <div class="number round-border button" id="num-5">
+                <p class="int">5</p>
             </div>
-            <div class="number round-border button">
-                <p>6</p>
+            <div class="number round-border button" id="num-6">
+                <p class="int">6</p>
             </div>
-             <div class="operator round-border button">
+             <div class="operator round-border button" id="sub">
                 <p>-</p>
             </div>
         </div>
         <div class="row">
-            <div class="number round-border button">
-                <p>7</p>
+            <div class="number round-border button" id="num-7">
+                <p class="int">7</p>
             </div>
-            <div class="number round-border button">
-                <p>8</p>
+            <div class="number round-border button" id="num-8">
+                <p class="int">8</p>
             </div>
-            <div class="number round-border button">
-                <p>9</p>
+            <div class="number round-border button" id="num-9">
+                <p class="int">9</p>
             </div>
-            <div class="operator round-border button">
+            <div class="operator round-border button" id="mult">
                 <p>×</p>
             </div>
         </div>
         <div class="row">
-            <div class="number round-border button">
-                <p>0</p>
+            <div class="number round-border button" id="num-0">
+                <p class="int">0</p>
             </div>
-            <div class="number round-border button">
-                <p>.</p>
+            <div class="clear round-border button" id="clear">
+                <p>AC</p>
             </div>
-            <div class="result round-border button">
+            <div class="result round-border button" id="result">
                 <p>=</p>
             </div>
-            <div class="operator round-border button">
+            <div class="operator round-border button" id="div">
                 <p>÷</p>
             </div>
         </div>
