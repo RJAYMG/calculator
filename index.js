@@ -1,91 +1,79 @@
-    // operations
+// operations
+function add (a, b) {
+    return a + b;
+}
+function sub (a, b) {
+    return a - b;
+}
+function mult (a, b) {
+    return a * b;
+}
+function div (a, b) {
+    // check if b==0 throw error
+    return a / b;
+}
 
-function add(int1, int2) {
-    return int1 + int2;
-}
-function sub(int1, int2) {
-    return int1 - int2;
-}
-function mult(int1, int2) {
-    return int1 * int2;
-}
-function div(int1, int2) {
-    return int1 / int2;
-}
+// operation variables
+let firstNum = 0;
+let secondNum = 0;
+let firstNumStr = "";
+let secondNumStr = "";
+let operator = "";
+let isFirstNum = true;
 
-function operate(firstNum, operator, secondNum) {
-    if (operator == "+") {
-        return firstNum + secondNum;
+// operate function
+function operate(a, operator, b) {
+    if (operator === "+") {
+        return add(a, b);
     }
-    else if (operator == "-") {
-        return firstNum - secondNum;
+    else if (operator === "-") {
+        return sub(a, b);
     }
-    else if (operator == "x") {
-        return firstNum * secondNum;
+    else if (operator === "x") {
+        return mult(a, b);
     }
-    else if (operator == "÷") {
-        return firstNum / secondNum;
+    else if (operator === "÷") {
+        return div(a, b);
     }
 }
-    // initial value
 
-    operator = "";
-    firstNum = 0;
-    secondNum = 0;
-    firstNumAppend = "";
-    secondNumAppend = "";
-    isFirstNumber = true;
-    // get display
-
-const display = document.getElementById("display");
-
-function insert_val (input) {
-    return display.value += input;
+// display
+const display = document.querySelector("#display");
+function insertToDisplay (value) {
+    return display.value += value;
 }
-function clear_val () {
+function clearDisplay () {
     return display.value = "";
 }
-    // get numbers and insert value
 
+// event listener
 const parent = document.querySelector(".container");
-
-parent.addEventListener("click", event => {
+parent.addEventListener("click", (event) => {
     const numberButton = event.target.closest(".number");
     const operatorButton = event.target.closest(".operator");
     const resultButton = event.target.closest(".result");
-    const result = operate(firstNum, operator, secondNum);  
+    const clearButton = event.target.closest(".clear");
 
-    if (numberButton && isFirstNumber) {
-        insert_val(numberButton.textContent.trim());
-        firstNumAppend += numberButton.textContent.trim();
+    if (numberButton && isFirstNum) {
+        firstNumStr += numberButton.textContent.trim();
+        insertToDisplay(numberButton.textContent.trim());
     }
-    else if (operatorButton) {
-        insert_val(operatorButton.textContent.trim())
+    else if (numberButton && !isFirstNum) {
+        secondNumStr += numberButton.textContent.trim();
+        insertToDisplay(numberButton.textContent.trim());
+    }
+    if (operatorButton) {
+        isFirstNum = false;
+        firstNum = Number(firstNumStr);
         operator = operatorButton.textContent.trim();
-        isFirstNumber = false;
+        insertToDisplay(operatorButton.textContent.trim());
     }
-    else if (numberButton && !isFirstNumber) {
-        insert_val(numberButton.textContent.trim());
-        secondNumAppend += numberButton.textContent.trim();
+    if (resultButton) {
+        clearDisplay();
+        secondNum = Number(secondNumStr);
+        insertToDisplay(operate(firstNum, operator, secondNum));
     }
-    else if (resultButton) {
-        clear_val();
-        insert_val(result);
-        secondNum = 0;
-        operator = "";
-        firstNumAppend = `${result}`;
-        secondNumAppend = "";
-        isFirstNumber = true;
+    if (clearButton) {
+        clearDisplay();
     }
-    firstNum = Number(firstNumAppend);
-    secondNum = Number(secondNumAppend);
-})
-    // get result and output result
-
-const result = document.getElementById("result");
-    // clear display
-const clearDisplay = document.getElementById("clear");
-
-clearDisplay.addEventListener("click", (event) => {
-    clear_val();
 })
