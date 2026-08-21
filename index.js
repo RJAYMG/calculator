@@ -63,6 +63,8 @@ parent.addEventListener("click", (event) => {
     const resultButton = event.target.closest(".result");
     const clearButton = event.target.closest(".clear");
 
+    // check if numberButton was pressed and just calculated
+    // if not then continue with normal updating
     if (numberButton && justCalculated) {
         clearDisplay();
         clearVar();
@@ -79,6 +81,10 @@ parent.addEventListener("click", (event) => {
         insertToDisplay(numberButton.textContent.trim());
     }
     
+    // store and display operator.
+    // convert firstNumStr to firstNum
+    // check if justCalculated to reset to a new expression after pressing a number
+    // check if secondNumStr has been moved to secondNum
     if (operatorButton && secondNumStr === "" && operator === "") {
         insertToDisplay(operatorButton.textContent.trim());
         operator = operatorButton.textContent.trim();
@@ -94,6 +100,7 @@ parent.addEventListener("click", (event) => {
         secondNumStr = "";
     }
     
+    // aftere pressing result we should store the result in the firstNum so it can be reused to evaluate another expression
     if (resultButton) {
         console.log(firstNum, firstNumStr, operator, secondNum, secondNumStr);
         secondNum = Number(secondNumStr);
@@ -106,6 +113,7 @@ parent.addEventListener("click", (event) => {
         insertToDisplay(firstNum);
     }
     
+    // clear the display input and reset the variables
     if (clearButton) {
         clearDisplay();
         clearVar();
