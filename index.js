@@ -30,7 +30,7 @@
         else if (operator === "-") {
             return sub(a, b);
         }
-        else if (operator === "x") {
+        else if (operator === "×") {
             return mult(a, b);
         }
         else if (operator === "÷") {
@@ -38,7 +38,7 @@
                 return "Cannot divide by zero";
             }
             else {
-                return a / b;
+                return div(a, b);
             }
         }
     }
